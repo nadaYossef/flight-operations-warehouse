@@ -2,6 +2,14 @@
 
 An incremental warehouse for public U.S. domestic flight reports. Use it to answer which carrier and directional route combinations have a high late-arrival rate and enough flights to make the comparison meaningful.
 
+## What the project demonstrates
+
+- **Incremental ingestion.** Track monthly archives by checksum, skip unchanged inputs, and replay a single month.
+- **Warehouse modeling.** Use a flight fact table, shared airport dimension, and a monthly route mart with explicit KPI denominators.
+- **Verification.** Compare the DuckDB and Dockerized Spark paths and check that replay and rollback preserve the expected results.
+
+Start with the schema below or jump to [Verified results](#verified-results) for the two-month example. The [route-ranking query](sql/route-analysis.sql) shows how the mart is used.
+
 ## Source and pipeline
 
 The U.S. Bureau of Transportation Statistics publishes monthly ZIP archives of Reporting Carrier On-Time Performance. Coverage is limited to flights in the BTS reporting program. [Source and data dictionary](https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ) · [January 2024 archive](https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_1.zip) · [February 2024 archive](https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip)
